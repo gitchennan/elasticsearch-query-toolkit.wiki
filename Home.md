@@ -10,12 +10,12 @@ master | 2.4.4
 2.x    | 2.4.4
 1.x    | 1.4.5
 
-sql2dsl介绍
+SQL2DSL介绍
 -------------
 
 > `elasticsearch-sql2dsl`是一款能将SQL转换为ES的查询语言DSL的工具包，支持大部分ES查询语法，支持可变参数，提供编程接口。使我们更加方便的查询ES。
 
-## Api使用示例
+## API使用示例
 
 常规sql查询，不带参数
 ```java
