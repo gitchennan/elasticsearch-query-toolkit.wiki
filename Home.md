@@ -71,6 +71,3 @@ ElasticSqlParseResult parseResult = sql2DslParser.parse(sql);
 SearchRequestBuilder searchReq = parseResult.toRequest(esClient);
 ```
 
-
-作者:  [@陈楠][1]
-Email: 465360798@qq.com
