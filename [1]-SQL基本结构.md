@@ -4,9 +4,41 @@
 -----------------------
 
 ### Bool查询结构
+在ES中我们可以通过BoolQuery在filter中设置查询条件来达到bool过滤的效果，所谓bool过滤是指
+查询条件只能的结果只能是true或者false，不存在中间状态。对应于SQL中WHERE条件一样，如下面的
+SQL查询：
+
 ```bash
 SELECT * FROM index.order 
 WHERE price > 100 AND status='SUCCESS'
+
+{
+  "from" : 0,
+  "size" : 15,
+  "query" : {
+    "bool" : {
+      "filter" : {
+        "bool" : {
+          "must" : [ {
+            "range" : {
+              "price" : {
+                "from" : 100,
+                "to" : null,
+                "include_lower" : false,
+                "include_upper" : true
+              }
+            }
+          }, {
+            "term" : {
+              "status" : "SUCCESS"
+            }
+          } ]
+        }
+      }
+    }
+  }
+}
+
 ```
 
 ### Query查询结构
