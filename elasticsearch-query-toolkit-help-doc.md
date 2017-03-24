@@ -114,7 +114,7 @@ SELECT * FROM product.apple WHERE productName is not null and productCode is nul
 ##### 2) 内嵌查询patch_context自动识别
 我们都知道在针对nested doc做查询时有专门的nest查询语法，且必须指定一个nested_path才能将多个子查询放到同一个nested query context中，在使用SQL对nested doc查询时不需要显示指定某个或多个条件是存在同一个context中，程序会自动识别，看下面例子:
 
-    两个条件同级都是针对内嵌文档的，会被识别存在于同一个neste context里
+两个条件同级都是针对内嵌文档的，会被识别存在于同一个neste context里
 ```bash
 SELECT * FROM product.apple WHERE $buyers.buyerName = 'usa' and $buyers.productPrice < 200
 {
@@ -151,7 +151,7 @@ SELECT * FROM product.apple WHERE $buyers.buyerName = 'usa' and $buyers.productP
   }
 }
 ```
-    两个内嵌条件不同级放到不同nested context里面 
+两个内嵌条件不同级放到不同nested context里面 
 
 ```bash
 SELECT * FROM product.apple WHERE ($buyers.buyerName = 'usa' or minPrice > 100)  and $buyers.productPrice < 200
